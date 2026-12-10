@@ -44,14 +44,14 @@ This readout of stress is chosen because it shows the highest bending stress in 
 
 ![Drawing showing dimensions of new torque wrench]({{ "/assets/images/3270final/cad.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 
-The new torque wrench is made from 6150 Low Alloy steel, oil quenched then tempered at 205C. The relevant mechanical properties are:
-Elastic Modulus: 30,600 Ksi
-Poisson's Ratio: 0.285
-Yield Strength: 245 Ksi
-Fracture Toughness KIC: 33.2 Ksi sqrt(in)
-Fatigue Strength for 10^5 Cycles: 110 Ksi
-Density: 0.285 lb/in^3
-Cost: 0.601 $/lb
+The new torque wrench is made from 6150 Low Alloy steel, oil quenched then tempered at 205C. This is often called Chrome Vanadium steel, and is a common alloy for making hand tools. The relevant mechanical properties are:  
+Elastic Modulus: 30,600 Ksi  
+Poisson's Ratio: 0.285  
+Yield Strength: 245 Ksi  
+Fracture Toughness KIC: 33.2 Ksi sqrt(in)  
+Fatigue Strength for 10^5 Cycles: 110 Ksi  
+Density: 0.285 lb/in^3  
+Cost: 0.601 $/lb  
 
 Strength in fatigue was determined from this graph from Granta:
 
