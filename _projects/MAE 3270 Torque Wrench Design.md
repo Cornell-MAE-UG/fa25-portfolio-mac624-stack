@@ -40,7 +40,9 @@ This readout of stress is chosen because it shows the highest bending stress in 
 
 ## New Design
 
-![Drawing showing dimensions of new torque wrench]({{ "/assets/images/3270final/sld_drawing.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
+![Drawing showing dimensions of new torque wrench]({{ "/assets/images/3270final/sld_drawing.PNG" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
+
+![Drawing showing dimensions of new torque wrench]({{ "/assets/images/3270final/cad.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 
 The new torque wrench is made from 6150 Low Alloy steel, oil quenched then tempered at 205C. The relevant mechanical properties are:
 Elastic Modulus: 30,600 Ksi
