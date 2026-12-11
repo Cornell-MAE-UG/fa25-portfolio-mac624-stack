@@ -58,14 +58,14 @@ The refrigerator was modeled assuming a **uniform internal temperature**. The pr
 Dimensions were estimated from a typical side-by-side refrigerator (refrigerator compartment only), assuming 2 in of insulation. Internal dimensions: 28 in deep × 63 in tall × 15 in wide.
 
 **Internal Volume**  
-\[
-28 \times 63 \times 15 = 26\,460\,\text{in}^3 = 0.434\,\text{m}^3
-\]
+
+$$ 28 \times 63 \times 15 = 26\,460\,\text{in}^3 = 0.434\,\text{m}^3$$
+
 
 **Internal Surface Area**  
-\[
-2(28\times63) + 2(28\times15) + 2(63\times15) = 6\,258\,\text{in}^2 = 4.037\,\text{m}^2
-\]
+
+$$2(28\times63) + 2(28\times15) + 2(63\times15) = 6\,258\,\text{in}^2 = 4.037\,\text{m}^2$$
+
 
 Contents were simplified as 20 L of water + remaining volume as air (average use case). Water approximates the thermal properties of vegetables, fruits, and liquids.
 
