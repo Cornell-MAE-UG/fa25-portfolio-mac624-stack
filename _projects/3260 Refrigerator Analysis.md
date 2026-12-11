@@ -43,10 +43,11 @@ This project investigates a refrigerator and models its temperature regulation. 
 
 A refrigerator preserves food and beverages by maintaining a cool interior temperature below ambient room temperature. Heat continuously enters the refrigerator’s interior through insulated walls. The refrigeration system uses electrical energy to reject internal heat to the surroundings.
 
-![Side-by-side refrigerator](/assets/images/3260final/refrigerator.jpg)  
+![Side-by-side refrigerator]({{ "/assets/images/3260final/refrigerator.jpg" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *Side-by-side Whirlpool-style refrigerator used as the physical basis for the model.*
 
-![Refrigeration cycle schematic](/assets/images/3260final/refrigeration-cycle.png)  
+
+![Refrigeration cycle schematic]({{ "/assets/images/3260final/refrigeration-cycle.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *Simplified vapor-compression refrigeration cycle showing evaporator coils, compressor, condenser, and expansion device.*
 
 The refrigerator was modeled assuming a **uniform internal temperature**. The primary input is electrical power supplied to the compressor. The output is the internal refrigerator temperature. A temperature sensor provides feedback to the controller, which turns the compressor on or off.
@@ -70,21 +71,21 @@ $$2(28\times63) + 2(28\times15) + 2(63\times15) = 6\,258\,\text{in}^2 = 4.037\,\
 Contents were simplified as 20 L of water + remaining volume as air (average use case). Water approximates the thermal properties of vegetables, fruits, and liquids.
 
 **Total Heat Capacity**  
-\[
-C = \rho_w V_w c_{p,w} + \rho_a V_a c_{p,a} = 84.18\,\text{kJ/K} = 84\,180\,\text{J/K}
-\]
+
+$$C = \rho_w V_w c_{p,w} + \rho_a V_a c_{p,a} = 84.18\,\text{kJ/K} = 84\,180\,\text{J/K}$$
+
 
 | Parameter                        | Value   | Units        |
 |----------------------------------|---------|--------------|
 | Ambient temperature \(T_0\)      | 21      | °C           |
-| Optimal temperature \(T_{\text{ref}}\) | 2.78 | °C        |
-| Lower temperature bound \(T_{\min}\) | 1.67 | °C        |
-| Upper temperature bound \(T_{\max}\) | 3.89 | °C        |
+| Optimal temperature \(T_ref\) | 2.78 | °C        |
+| Lower temperature bound \(T_min) | 1.67 | °C        |
+| Upper temperature bound \(T_max\) | 3.89 | °C        |
 | Heat transfer coefficient \(U\)  | 0.37    | W/(m²·K)     |
 | Internal surface area \(A\)      | 4.037   | m²           |
 | Thermal capacity \(C\)           | 84 180  | J/K          |
 | Compressor power \(P\)           | 400     | W            |
-| Fraction of Carnot COP \(\mu\)   | 0.5     | –            |
+| Fraction of Carnot COP \($$\mu$$\)   | 0.5     | –            |
 
 ---
 
@@ -107,47 +108,45 @@ The narrower 35–39 °F band provides margin against freezing or unsafe storage
 
 Conservation of energy:
 
-\[
-C \frac{dT_R}{dt} = \dot{Q}_{\text{in}} - \dot{Q}_{\text{out}}
-\]
+
+$$C \frac{dT_R}{dt} = \dot{Q}_{\text{in}} - \dot{Q}_{\text{out}}$$
+
 
 **Heat transfer into the refrigerator**
 
-\[
-\dot{Q}_{\text{in}} = UA(T_0 - T_R)
-\]
+
+$$\dot{Q}_{\text{in}} = UA(T_0 - T_R)$$
+
 
 **Refrigeration cycle (Carnot COP with efficiency factor)**
 
-\[
+$$
 \text{COP} = \mu \frac{T_R}{T_0 - T_R}
 \qquad\Rightarrow\qquad
 \dot{Q}_{\text{out}} = P\mu\frac{T_R}{T_0 - T_R}
-\]
+$$
 
 **Governing differential equation (compressor ON)**
 
-\[
-\frac{dT_R}{dt} = \frac{UA}{C}(T_0 - T_R) - \frac{P\mu}{C}\frac{T_R}{T_0 - T_R}
-\]
+
+$$\frac{dT_R}{dt} = \frac{UA}{C}(T_0 - T_R) - \frac{P\mu}{C}\frac{T_R}{T_0 - T_R}$$
+
 
 **Compressor OFF** (\(P = 0\))
 
-\[
-\frac{dT_R}{dt} = \frac{UA}{C}(T_0 - T_R)
-\]
+
+$$\frac{dT_R}{dt} = \frac{UA}{C}(T_0 - T_R)$$
 
 Open-loop time constant:
 
-\[
-\tau = \frac{C}{UA} = \frac{84180}{0.37 \times 4.037} \approx 15.65\,\text{h}
-\]
+
+$$\tau = \frac{C}{UA} = \frac{84180}{0.37 \times 4.037} \approx 15.65\,\text{h}$$
 
 ---
 
 ## Block Diagram
 
-![Block diagram of the refrigeration system](/assets/images/3260final/block-diagram.png)  
+![Block diagram of the refrigeration system]({{ "/assets/images/3260final/block-diagram.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *Feedback structure with on/off controller. The system has two branches: compressor off (heat leak only) and compressor on (heat removal via the refrigeration cycle).*
 
 An on/off controller was chosen because the compressor has an optimal efficiency range; it is simpler and more efficient to run it at full power and cycle it rather than modulate speed continuously.
@@ -158,14 +157,14 @@ An on/off controller was chosen because the compressor has an optimal efficiency
 
 On/off feedback controller with hysteresis:
 
-\[
+$$
 P(t) =
 \begin{cases}
 400\,\text{W} & \text{if } T_R \ge T_{\max} \\
 0\,\text{W}   & \text{if } T_R \le T_{\min} \\
 P(t^-)        & \text{if } T_{\min} < T_R < T_{\max}
 \end{cases}
-\]
+$$
 
 The compressor turns on at the upper bound (39 °F) and remains on until the lower bound (35 °F) is reached.
 
@@ -175,29 +174,29 @@ The compressor turns on at the upper bound (39 °F) and remains on until the low
 
 ### Closed-Loop Response (Normal Operation)
 
-![Closed-loop temperature regulation](/assets/images/3260final/closed-loop-normal.png)  
+![Closed-loop temperature regulation]({{ "/assets/images/3260final/closed-loop-normal.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *Refrigerator temperature oscillates between the upper and lower bounds. Cycle period is approximately two hours. Cooling phases are much shorter than heating phases because the compressor removes heat far faster than it leaks in through the insulation.*
 
 The on/off controller with hysteresis does not converge to a single steady-state temperature; temperature oscillates within the specified band. This matches real refrigerator behavior.
 
 ### Effect of Elevated Ambient Temperature
 
-![Response at 30 °C ambient](/assets/images/3260final/closed-loop-hot.png)  
+![Response at 30 °C ambient]({{ "/assets/images/3260final/closed-loop-hot.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *With ambient temperature raised to 30 °C (hot summer day outdoors), the compressor cycles approximately 2.23 times as often as the baseline (21 °C) case. Energy consumption scales directly with the temperature difference between the interior set-point and ambient.*
 
 ### Effect of Increased Thermal Capacity
 
-![Doubled thermal capacity](/assets/images/3260final/closed-loop-double-C.png)  
+![Doubled thermal capacity({{ "/assets/images/3260final/closed-loop-double-c.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *Doubling the thermal capacity (modeling a more fully loaded refrigerator) approximately doubles the time required to heat up and cool down, but the compressor runs about half as often. Total compressor on-time (and therefore total energy use) remains essentially unchanged.*
 
 ### Open-Loop Response (Compressor Continuously Off)
 
-![Open-loop warm-up](/assets/images/3260final/open-loop.png)  
+![Open-loop warm-up]({{ "/assets/images/3260final/open-loop.png" | relative_url }}){: style="display: block; width: 400px; height: auto; margin: 20px auto;"}
 *With the compressor off, temperature rises exponentially toward ambient. Analytic solution:*
 
-\[
+$$
 T_R(t) = T_0 + \bigl(T_R(0) - T_0\bigr)e^{-(UA/C)t}
-\]
+$$
 
 The model reaches the upper safe limit (40 °F) relatively quickly compared with many commercial refrigerators, suggesting that the chosen heat-transfer coefficient or thermal capacity may be somewhat conservative.
 
