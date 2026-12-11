@@ -3,7 +3,7 @@ layout: project
 title: MAE 3260 Refrigerator Response Analysis
 description: System Dynamics Analysis on a household refrigerator 
 technologies: [Matlab]
-image: /assets/images/refrigerator.png
+image: /assets/images/3260final/refrigerator.png
 ---
 
 # Refrigerator Cooling System
@@ -43,10 +43,10 @@ This project investigates a refrigerator and models its temperature regulation. 
 
 A refrigerator preserves food and beverages by maintaining a cool interior temperature below ambient room temperature. Heat continuously enters the refrigerator’s interior through insulated walls. The refrigeration system uses electrical energy to reject internal heat to the surroundings.
 
-![Side-by-side refrigerator](/assets/images/refrigerator.jpg)  
+![Side-by-side refrigerator](/assets/images/3260final/refrigerator.jpg)  
 *Side-by-side Whirlpool-style refrigerator used as the physical basis for the model.*
 
-![Refrigeration cycle schematic](/assets/images/refrigeration-cycle.png)  
+![Refrigeration cycle schematic](/assets/images/3260final/refrigeration-cycle.png)  
 *Simplified vapor-compression refrigeration cycle showing evaporator coils, compressor, condenser, and expansion device.*
 
 The refrigerator was modeled assuming a **uniform internal temperature**. The primary input is electrical power supplied to the compressor. The output is the internal refrigerator temperature. A temperature sensor provides feedback to the controller, which turns the compressor on or off.
@@ -147,7 +147,7 @@ Open-loop time constant:
 
 ## Block Diagram
 
-![Block diagram of the refrigeration system](/assets/images/block-diagram.png)  
+![Block diagram of the refrigeration system](/assets/images/3260final/block-diagram.png)  
 *Feedback structure with on/off controller. The system has two branches: compressor off (heat leak only) and compressor on (heat removal via the refrigeration cycle).*
 
 An on/off controller was chosen because the compressor has an optimal efficiency range; it is simpler and more efficient to run it at full power and cycle it rather than modulate speed continuously.
@@ -175,24 +175,24 @@ The compressor turns on at the upper bound (39 °F) and remains on until the low
 
 ### Closed-Loop Response (Normal Operation)
 
-![Closed-loop temperature regulation](/assets/images/closed-loop-normal.png)  
+![Closed-loop temperature regulation](/assets/images/3260final/closed-loop-normal.png)  
 *Refrigerator temperature oscillates between the upper and lower bounds. Cycle period is approximately two hours. Cooling phases are much shorter than heating phases because the compressor removes heat far faster than it leaks in through the insulation.*
 
 The on/off controller with hysteresis does not converge to a single steady-state temperature; temperature oscillates within the specified band. This matches real refrigerator behavior.
 
 ### Effect of Elevated Ambient Temperature
 
-![Response at 30 °C ambient](/assets/images/closed-loop-hot.png)  
+![Response at 30 °C ambient](/assets/images/3260final/closed-loop-hot.png)  
 *With ambient temperature raised to 30 °C (hot summer day outdoors), the compressor cycles approximately 2.23 times as often as the baseline (21 °C) case. Energy consumption scales directly with the temperature difference between the interior set-point and ambient.*
 
 ### Effect of Increased Thermal Capacity
 
-![Doubled thermal capacity](/assets/images/closed-loop-double-C.png)  
+![Doubled thermal capacity](/assets/images/3260final/closed-loop-double-C.png)  
 *Doubling the thermal capacity (modeling a more fully loaded refrigerator) approximately doubles the time required to heat up and cool down, but the compressor runs about half as often. Total compressor on-time (and therefore total energy use) remains essentially unchanged.*
 
 ### Open-Loop Response (Compressor Continuously Off)
 
-![Open-loop warm-up](/assets/images/open-loop.png)  
+![Open-loop warm-up](/assets/images/3260final/open-loop.png)  
 *With the compressor off, temperature rises exponentially toward ambient. Analytic solution:*
 
 \[
